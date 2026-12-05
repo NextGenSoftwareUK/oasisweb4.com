@@ -196,9 +196,9 @@ if (carouselElement) {
 }
 
 // Login Modal Functions
-// Using OASIS API: https://api.oasisweb4.com
-// Swagger documentation: https://api.oasisweb4.com/swagger/index.html
-const OASIS_API_URL = 'https://api.oasisweb4.com';
+// Using OASIS API: https://api.web4.oasisomniverse.one
+// Swagger documentation: https://api.web4.oasisomniverse.one/swagger/index.html
+const OASIS_API_URL = 'https://api.web4.oasisomniverse.one';
 
 let currentAuthMode = 'login';
 
@@ -369,7 +369,7 @@ async function handleAuthSubmit(event) {
                     acceptTerms: true
                 });
             } else {
-                // Fallback to direct fetch - using OASIS API at http://api.oasisweb4.com
+                // Fallback to direct fetch - using OASIS API at https://api.web4.oasisomniverse.one
                 console.log('Registering avatar with OASIS API:', `${OASIS_API_URL}/api/avatar/register`);
                 
                 let response;

@@ -771,15 +771,7 @@
                 return storedUrl;
             }
             
-            // Try production URL first
-            if (window.location.hostname === 'oasisweb4.com' || window.location.hostname === 'www.oasisweb4.com') {
-                return 'https://api.oasisweb4.com/api';
-            }
-            
-            // Development: Use local proxy to avoid mixed content issues
-            // The proxy runs on the same server (localhost:8080) so no mixed content
-            // Proxies to: https://localhost:5004/api
-            return window.location.origin + '/api-proxy/api';
+            return 'https://api.web4.oasisomniverse.one/api';
         }
         
         const API_BASE_URL = getApiBaseUrl();

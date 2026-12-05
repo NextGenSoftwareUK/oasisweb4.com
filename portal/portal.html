@@ -7613,9 +7613,9 @@
             // Use HTTPS if the page is served over HTTPS, otherwise HTTP
             // This prevents mixed content errors
             if (protocol === 'https:') {
-                return 'https://api.oasisweb4.com';
+                return 'https://api.web4.oasisomniverse.one';
             }
-            return 'http://api.oasisweb4.com';
+            return 'https://api.web4.oasisomniverse.one';
         };
         
         // Create fallback authAPI - always create it first, then replace if oasisAPI loads
@@ -7634,8 +7634,8 @@
                         
                         // ALWAYS use HTTPS if page is HTTPS - no exceptions
                         const apiBaseURL = isHTTPS 
-                            ? 'https://api.oasisweb4.com'
-                            : 'http://api.oasisweb4.com';
+                            ? 'https://api.web4.oasisomniverse.one'
+                            : 'https://api.web4.oasisomniverse.one';
                         
                         console.log('🔐 Login attempt:', {
                             apiBaseURL: apiBaseURL,
@@ -7751,8 +7751,8 @@
                         
                         // ALWAYS use HTTPS if page is HTTPS - no exceptions
                         const apiBaseURL = isHTTPS 
-                            ? 'https://api.oasisweb4.com'
-                            : 'http://api.oasisweb4.com';
+                            ? 'https://api.web4.oasisomniverse.one'
+                            : 'https://api.web4.oasisomniverse.one';
                         
                         console.log('🔐 Register attempt:', {
                             apiBaseURL: apiBaseURL,
@@ -7857,21 +7857,6 @@
             }
         }
         
-        // Try to load oasisAPI and replace authAPI if it loads successfully
-        // Use a script tag with onload to detect when it's ready
-        const script = document.createElement('script');
-        script.src = 'api/oasisApi.js';
-        script.onload = function() {
-            if (typeof oasisAPI !== 'undefined') {
-                console.log('oasisAPI loaded successfully, using it instead of fallback');
-                authAPI = oasisAPI;
-                window.authAPI = authAPI;
-            }
-        };
-        script.onerror = function() {
-            console.warn('Failed to load api/oasisApi.js, using fallback authAPI');
-        };
-        document.head.appendChild(script);
         
         // Create authStore for centralized authentication management
         const authStore = {

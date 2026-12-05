@@ -514,7 +514,6 @@ if (typeof window !== 'undefined') {
     window.loadSTARDashboard = loadSTARDashboard;
     window.filterSTARAssets = filterSTARAssets;
     window.viewSTARAsset = viewSTARAsset;
-    window.showGeoNFTPlacementInterface = showGeoNFTPlacementInterface;
     window.showQuestCreationInterface = showQuestCreationInterface;
     window.showMissionCreationInterface = showMissionCreationInterface;
     window.showQuestBrowser = showQuestBrowser;
