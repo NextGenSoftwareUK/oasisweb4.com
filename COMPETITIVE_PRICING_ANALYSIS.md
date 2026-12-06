@@ -1,5 +1,7 @@
 # Competitive Pricing Analysis: OASIS vs Market
 
+> **Historical analysis.** The main API request counts below are out of date. The plans now include 30,000 (Free), 300,000 (Bronze), 3,000,000 (Silver) and 30,000,000 (Gold) requests a month. WEB4 `GET /api/subscription/plans` is the current source.
+
 ## Executive Summary
 
 After researching similar products, OASIS pricing shows **both alignment and misalignment** with market standards. Key findings:
