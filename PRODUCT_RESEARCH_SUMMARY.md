@@ -94,12 +94,12 @@
 **Components**:
 - **Bridge API**: Cross-chain asset transfers
 - **CrossChainBridgeManager**: Atomic swaps between chains
-- **Supported Chains**: Solana, Ethereum, Radix, Zcash, Aztec, Miden, Starknet, and 15+ more
+- **Supported Chains**: Solana, Ethereum, Radix, Zcash, Aztec, Miden, Starknet, and 11 more
 
 **Key Features**:
 - Atomic swaps (all-or-nothing transactions)
 - Real-time exchange rates (CoinGecko integration)
-- Multi-chain support (20+ blockchains)
+- Multi-chain support (18 blockchains)
 - Transaction tracking and status
 - Automatic rollback on failure
 
