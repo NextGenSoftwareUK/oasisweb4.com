@@ -10,7 +10,7 @@
 ```bash
 AUTH_RESPONSE=$(curl -s -X POST "http://api.oasisweb4.com/api/avatar/authenticate" \
   -H "Content-Type: application/json" \
-  -d '{"username": "OASIS_ADMIN", "password": "Uppermall1!"}')
+  -d '{"username": "OASIS_ADMIN", "password": "<your-password>"}')
 
 TOKEN=$(echo "$AUTH_RESPONSE" | jq -r '.result.result.jwtToken')
 AVATAR_ID=$(echo "$AUTH_RESPONSE" | jq -r '.result.result.id')
@@ -97,7 +97,7 @@ curl -X GET "http://localhost:50564/api/GeoNFTs/load-all-for-avatar?avatarId=${A
 echo "=== Authenticating ==="
 AUTH_RESPONSE=$(curl -s -X POST "http://api.oasisweb4.com/api/avatar/authenticate" \
   -H "Content-Type: application/json" \
-  -d '{"username": "OASIS_ADMIN", "password": "Uppermall1!"}')
+  -d '{"username": "OASIS_ADMIN", "password": "<your-password>"}')
 
 TOKEN=$(echo "$AUTH_RESPONSE" | jq -r '.result.result.jwtToken')
 AVATAR_ID=$(echo "$AUTH_RESPONSE" | jq -r '.result.result.id')
