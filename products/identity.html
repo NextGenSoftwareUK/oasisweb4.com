@@ -329,7 +329,8 @@ POST /api/wallet/send-token
 {
   "fromWalletAddress": "0x...",
   "toWalletAddress": "0x...",
-  "fromProviderType": "EthereumOASIS",
+  "fromProvider": { "value": "EthereumOASIS" },
+  "toProvider": { "value": "EthereumOASIS" },  // a different chain needs a Wizard account
   "amount": 0.1,
   "memoText": "Payment"
 }
