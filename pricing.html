@@ -150,38 +150,8 @@
             cursor: not-allowed;
         }
 
-        /* Buy credits section */
-        .credits-presets {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: center;
-            margin: 2rem 0 1rem;
-        }
-        .credits-cta {
-            padding: 0.875rem 1.75rem;
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            font-size: 1.125rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-        .credits-cta:hover {
-            border-color: var(--text-primary);
-            background-color: var(--hover-bg);
-        }
-        .credits-cta:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        .credits-hint {
-            font-size: 0.875rem;
-            color: var(--text-tertiary);
-            text-align: center;
-            margin: 0;
+        @media (max-width: 640px) {
+            .comparison-table { display: block; overflow-x: auto; }
         }
 
         .pricing-loading {
@@ -324,22 +294,6 @@
         </div>
     </section>
 
-    <!-- Buy credits -->
-    <section class="section products-section" id="credits" data-section="credits">
-        <div class="container">
-            <h2 class="section-title">Buy credits</h2>
-            <p class="section-subtitle">Use the API without a subscription. Purchase credits and use them until they run out.</p>
-            <div id="creditsError" class="pricing-error" style="display: none;"></div>
-            <div id="creditsPresets" class="credits-presets">
-                <button type="button" class="credits-cta" data-amount="20">$20</button>
-                <button type="button" class="credits-cta" data-amount="50">$50</button>
-                <button type="button" class="credits-cta" data-amount="100">$100</button>
-                <button type="button" class="credits-cta" data-amount="250">$250</button>
-            </div>
-            <p class="credits-hint" id="creditsHint">Sign in to buy credits. Credits are added to your avatar and used per API call.</p>
-        </div>
-    </section>
-
     <!-- Section 02: Plans -->
     <section class="section products-section" id="plans" data-section="02">
         <div class="section-indicator">
@@ -390,9 +344,9 @@
                     <tbody>
                         <tr>
                             <td>Monthly Price</td>
-                            <td>$9</td>
-                            <td>$29</td>
-                            <td>$99</td>
+                            <td>£9</td>
+                            <td>£29</td>
+                            <td>£99</td>
                             <td>Custom</td>
                         </tr>
                         <tr>
@@ -503,7 +457,7 @@
                     <div class="pricing-plan-name">Free</div>
                     <div class="pricing-plan-description">Perfect for testing and exploration</div>
                     <div class="pricing-price">
-                        <div class="pricing-amount">$0</div>
+                        <div class="pricing-amount">£0</div>
                         <div class="pricing-period">/month</div>
                     </div>
                     <ul class="pricing-features">
@@ -520,7 +474,7 @@
                     <div class="pricing-plan-name">Bronze</div>
                     <div class="pricing-plan-description">For developers getting started</div>
                     <div class="pricing-price">
-                        <div class="pricing-amount">$9</div>
+                        <div class="pricing-amount">£9</div>
                         <div class="pricing-period">/month</div>
                     </div>
                     <ul class="pricing-features">
@@ -539,7 +493,7 @@
                     <div class="pricing-plan-name">Silver</div>
                     <div class="pricing-plan-description">For individual developers and small projects</div>
                     <div class="pricing-price">
-                        <div class="pricing-amount">$29</div>
+                        <div class="pricing-amount">£29</div>
                         <div class="pricing-period">/month</div>
                     </div>
                     <ul class="pricing-features">
@@ -559,7 +513,7 @@
                     <div class="pricing-plan-name">Gold</div>
                     <div class="pricing-plan-description">For teams and production applications</div>
                     <div class="pricing-price">
-                        <div class="pricing-amount">$99</div>
+                        <div class="pricing-amount">£99</div>
                         <div class="pricing-period">/month</div>
                     </div>
                     <ul class="pricing-features">
@@ -847,7 +801,7 @@
 
                 const priceText = isEnterprise 
                     ? 'Contact us' 
-                    : `$${plan.priceMonthly.toFixed(2)}`;
+                    : new Intl.NumberFormat('en-GB', { style: 'currency', currency: plan.priceMonthly ? plan.currency : 'GBP' }).format(plan.priceMonthly);
                 
                 const periodText = isEnterprise 
                     ? '' 
@@ -865,9 +819,9 @@
                     ? 'Unlimited storage' 
                     : `${plan.maxStorageGB} GB storage`;
 
-                featuresList += `<li>${requestsText}</li>`;
-                featuresList += `<li>${storageText}</li>`;
-                featuresList += `<li>${plan.supportLevel} support</li>`;
+                if (!plan.features.some(f => /api requests/i.test(f))) featuresList += `<li>${requestsText}</li>`;
+                if (!plan.features.some(f => /storage/i.test(f))) featuresList += `<li>${storageText}</li>`;
+                if (!plan.features.some(f => /support/i.test(f))) featuresList += `<li>${plan.supportLevel} support</li>`;
 
                 card.innerHTML += `
                     <div class="pricing-plan-name">${plan.name}</div>
@@ -896,6 +850,7 @@
                     id: 'bronze',
                     name: 'Bronze',
                     priceMonthly: 9.0,
+                    currency: 'GBP',
                     features: ['Starter API limits', 'Community support', 'Basic analytics'],
                     maxRequestsPerMonth: 10000,
                     maxStorageGB: 1,
@@ -905,6 +860,7 @@
                     id: 'silver',
                     name: 'Silver',
                     priceMonthly: 29.0,
+                    currency: 'GBP',
                     features: ['Higher API limits', 'Email support', 'Basic analytics', 'Priority processing'],
                     maxRequestsPerMonth: 100000,
                     maxStorageGB: 10,
@@ -914,6 +870,7 @@
                     id: 'gold',
                     name: 'Gold',
                     priceMonthly: 99.0,
+                    currency: 'GBP',
                     features: ['Premium API limits', 'Priority support', 'Advanced analytics', 'Custom integrations'],
                     maxRequestsPerMonth: 1000000,
                     maxStorageGB: 100,
@@ -923,6 +880,7 @@
                     id: 'enterprise',
                     name: 'Enterprise',
                     priceMonthly: 0,
+                    currency: 'GBP',
                     features: ['Custom limits', 'SLA & SSO', 'Dedicated support', 'On-premise deployment'],
                     maxRequestsPerMonth: -1,
                     maxStorageGB: -1,
@@ -992,69 +950,9 @@
             }
         }
 
-        async function handleBuyCredits(amountUsd) {
-            const errEl = document.getElementById('creditsError');
-            const hintEl = document.getElementById('creditsHint');
-            errEl.style.display = 'none';
-            errEl.textContent = '';
-
-            let avatarId = null;
-            let customerEmail = null;
-            try {
-                const authData = localStorage.getItem('oasis_auth');
-                if (authData) {
-                    const auth = JSON.parse(authData);
-                    if (auth.avatar) {
-                        avatarId = auth.avatar.id ?? auth.avatar.Id;
-                        customerEmail = auth.avatar.email ?? auth.avatar.Email;
-                    }
-                }
-            } catch (e) {}
-
-            if (!avatarId) {
-                errEl.textContent = 'Sign in to buy credits. Connect your avatar above, then try again.';
-                errEl.style.display = 'block';
-                if (typeof openLoginModal === 'function') openLoginModal();
-                return;
-            }
-
-            const buttons = document.querySelectorAll('.credits-cta');
-            buttons.forEach(b => { b.disabled = true; });
-            try {
-                const response = await fetch(`${API_BASE_URL}/subscription/checkout/credits`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        amountUsd: amountUsd,
-                        avatarId: avatarId,
-                        successUrl: `${window.location.origin}/checkout-success.html?type=credits&amount=${amountUsd}`,
-                        cancelUrl: `${window.location.origin}/pricing.html`,
-                        customerEmail: customerEmail
-                    })
-                });
-                const data = await response.json().catch(() => ({}));
-                const msg = data.message ?? data.Message;
-                if (!response.ok) throw new Error(msg || `Request failed: ${response.status}`);
-                const url = data.sessionUrl ?? data.SessionUrl ?? data.url ?? data.Url;
-                if (!url) throw new Error('No checkout URL returned');
-                window.location.href = url;
-            } catch (error) {
-                console.error('Buy credits error:', error);
-                errEl.textContent = error.message || 'Failed to start checkout. Sign in and try again.';
-                errEl.style.display = 'block';
-            } finally {
-                buttons.forEach(b => { b.disabled = false; });
-            }
-        }
-
         // Load plans on page load
         document.addEventListener('DOMContentLoaded', () => {
             loadPlans();
-            document.querySelectorAll('.credits-cta').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    handleBuyCredits(parseFloat(this.getAttribute('data-amount')) || 0);
-                });
-            });
         });
 
         // Fallback login functions if script.js doesn't load
