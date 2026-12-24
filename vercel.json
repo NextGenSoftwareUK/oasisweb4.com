@@ -4,6 +4,10 @@
   "trailingSlash": false,
   "buildCommand": "",
   "outputDirectory": ".",
+  "redirects": [
+    { "source": "/portal", "destination": "https://oportal.oasisomniverse.one/portal.html" },
+    { "source": "/portal/:path*", "destination": "https://oportal.oasisomniverse.one/portal.html" }
+  ],
   "rewrites": [
     { "source": "/avatar/register", "destination": "/avatar/register.html" },
     { "source": "/avatar/sign-in", "destination": "/avatar/sign-in.html" },

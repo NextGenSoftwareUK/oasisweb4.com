@@ -546,7 +546,7 @@ function wireStartBuildingButtons() {
                     try {
                         const parsed = JSON.parse(auth);
                         if (parsed.avatar) {
-                            window.location.href = '/portal/portal.html';
+                            window.location.href = 'https://oportal.oasisomniverse.one/portal.html';
                             return;
                         }
                     } catch (e) {}
