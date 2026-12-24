@@ -25,3 +25,9 @@ test('the built-in fallback plans are in pounds', () => {
   const page = read('pricing.html');
   assert.strictEqual(page.match(/currency: 'GBP',/g).length, 4);
 });
+
+test('nothing offers to buy credits: the API has no such route', () => {
+  for (const file of ['pricing.html', 'checkout-success.html', 'products/mcp.html']) {
+    assert.doesNotMatch(read(file), /checkout\/credits|credits-cta|buy (more )?credits|href="[^"]*#credits/i, file);
+  }
+});

@@ -150,40 +150,6 @@
             cursor: not-allowed;
         }
 
-        /* Buy credits section */
-        .credits-presets {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            justify-content: center;
-            margin: 2rem 0 1rem;
-        }
-        .credits-cta {
-            padding: 0.875rem 1.75rem;
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            font-size: 1.125rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-        .credits-cta:hover {
-            border-color: var(--text-primary);
-            background-color: var(--hover-bg);
-        }
-        .credits-cta:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        .credits-hint {
-            font-size: 0.875rem;
-            color: var(--text-tertiary);
-            text-align: center;
-            margin: 0;
-        }
-
         .pricing-loading {
             display: flex;
             justify-content: center;
@@ -321,22 +287,6 @@
                 <span class="section-bracket">]</span>
             </div>
             <div class="scroll-label">Pricing</div>
-        </div>
-    </section>
-
-    <!-- Buy credits -->
-    <section class="section products-section" id="credits" data-section="credits">
-        <div class="container">
-            <h2 class="section-title">Buy credits</h2>
-            <p class="section-subtitle">Use the API without a subscription. Purchase credits and use them until they run out.</p>
-            <div id="creditsError" class="pricing-error" style="display: none;"></div>
-            <div id="creditsPresets" class="credits-presets">
-                <button type="button" class="credits-cta" data-amount="20">$20</button>
-                <button type="button" class="credits-cta" data-amount="50">$50</button>
-                <button type="button" class="credits-cta" data-amount="100">$100</button>
-                <button type="button" class="credits-cta" data-amount="250">$250</button>
-            </div>
-            <p class="credits-hint" id="creditsHint">Sign in to buy credits. Credits are added to your avatar and used per API call.</p>
         </div>
     </section>
 
@@ -996,69 +946,9 @@
             }
         }
 
-        async function handleBuyCredits(amountUsd) {
-            const errEl = document.getElementById('creditsError');
-            const hintEl = document.getElementById('creditsHint');
-            errEl.style.display = 'none';
-            errEl.textContent = '';
-
-            let avatarId = null;
-            let customerEmail = null;
-            try {
-                const authData = localStorage.getItem('oasis_auth');
-                if (authData) {
-                    const auth = JSON.parse(authData);
-                    if (auth.avatar) {
-                        avatarId = auth.avatar.id ?? auth.avatar.Id;
-                        customerEmail = auth.avatar.email ?? auth.avatar.Email;
-                    }
-                }
-            } catch (e) {}
-
-            if (!avatarId) {
-                errEl.textContent = 'Sign in to buy credits. Connect your avatar above, then try again.';
-                errEl.style.display = 'block';
-                if (typeof openLoginModal === 'function') openLoginModal();
-                return;
-            }
-
-            const buttons = document.querySelectorAll('.credits-cta');
-            buttons.forEach(b => { b.disabled = true; });
-            try {
-                const response = await fetch(`${API_BASE_URL}/subscription/checkout/credits`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        amountUsd: amountUsd,
-                        avatarId: avatarId,
-                        successUrl: `${window.location.origin}/checkout-success.html?type=credits&amount=${amountUsd}`,
-                        cancelUrl: `${window.location.origin}/pricing.html`,
-                        customerEmail: customerEmail
-                    })
-                });
-                const data = await response.json().catch(() => ({}));
-                const msg = data.message ?? data.Message;
-                if (!response.ok) throw new Error(msg || `Request failed: ${response.status}`);
-                const url = data.sessionUrl ?? data.SessionUrl ?? data.url ?? data.Url;
-                if (!url) throw new Error('No checkout URL returned');
-                window.location.href = url;
-            } catch (error) {
-                console.error('Buy credits error:', error);
-                errEl.textContent = error.message || 'Failed to start checkout. Sign in and try again.';
-                errEl.style.display = 'block';
-            } finally {
-                buttons.forEach(b => { b.disabled = false; });
-            }
-        }
-
         // Load plans on page load
         document.addEventListener('DOMContentLoaded', () => {
             loadPlans();
-            document.querySelectorAll('.credits-cta').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    handleBuyCredits(parseFloat(this.getAttribute('data-amount')) || 0);
-                });
-            });
         });
 
         // Fallback login functions if script.js doesn't load
