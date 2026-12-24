@@ -31,3 +31,14 @@ test('nothing offers to buy credits: the API has no such route', () => {
     assert.doesNotMatch(read(file), /checkout\/credits|credits-cta|buy (more )?credits|href="[^"]*#credits/i, file);
   }
 });
+
+test('a plan card does not repeat a limit the plan already lists', () => {
+  const page = read('pricing.html');
+  const lines = page.split('\n').filter((line) => line.includes('featuresList += `<li>'));
+  assert.strictEqual(lines.length, 3);
+  const build = new Function('plan', 'requestsText', 'storageText', `let featuresList = ''; ${lines.join('\n')} return featuresList;`);
+  const listed = { features: ['30,000 API requests/month', '100 MB storage', 'Community support'], supportLevel: 'Community' };
+  assert.strictEqual(build(listed, '30,000 API requests/month', '0 GB storage'), '');
+  const bare = build({ features: ['Basic analytics'], supportLevel: 'Email' }, '10 API requests/month', '1 GB storage');
+  assert.strictEqual(bare, '<li>10 API requests/month</li><li>1 GB storage</li><li>Email support</li>');
+});

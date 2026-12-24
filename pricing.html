@@ -150,6 +150,10 @@
             cursor: not-allowed;
         }
 
+        @media (max-width: 640px) {
+            .comparison-table { display: block; overflow-x: auto; }
+        }
+
         .pricing-loading {
             display: flex;
             justify-content: center;
@@ -815,9 +819,9 @@
                     ? 'Unlimited storage' 
                     : `${plan.maxStorageGB} GB storage`;
 
-                featuresList += `<li>${requestsText}</li>`;
-                featuresList += `<li>${storageText}</li>`;
-                featuresList += `<li>${plan.supportLevel} support</li>`;
+                if (!plan.features.some(f => /api requests/i.test(f))) featuresList += `<li>${requestsText}</li>`;
+                if (!plan.features.some(f => /storage/i.test(f))) featuresList += `<li>${storageText}</li>`;
+                if (!plan.features.some(f => /support/i.test(f))) featuresList += `<li>${plan.supportLevel} support</li>`;
 
                 card.innerHTML += `
                     <div class="pricing-plan-name">${plan.name}</div>
