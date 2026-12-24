@@ -100,7 +100,16 @@
             var avatar = result && result.result ? result.result : result;
             var token = avatar && (avatar.jwtToken || avatar.JwtToken);
             if (token) {
-              try { localStorage.setItem('oasis_jwt', token); } catch (err) {}
+              // The rest of the site reads the sign-in from oasis_auth
+              try {
+                localStorage.setItem('oasis_auth', JSON.stringify({
+                  avatar: avatar,
+                  token: token,
+                  refreshToken: avatar.refreshToken || avatar.RefreshToken || null,
+                  timestamp: Date.now()
+                }));
+                localStorage.setItem('oasis_jwt', token);
+              } catch (err) {}
               showMsg('Signed in successfully. Taking you home…', false);
               setTimeout(function () { window.location.href = '/'; }, 1200);
             } else {
