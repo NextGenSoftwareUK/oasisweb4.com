@@ -390,9 +390,9 @@
                     <tbody>
                         <tr>
                             <td>Monthly Price</td>
-                            <td>$9</td>
-                            <td>$29</td>
-                            <td>$99</td>
+                            <td>£9</td>
+                            <td>£29</td>
+                            <td>£99</td>
                             <td>Custom</td>
                         </tr>
                         <tr>
@@ -503,7 +503,7 @@
                     <div class="pricing-plan-name">Free</div>
                     <div class="pricing-plan-description">Perfect for testing and exploration</div>
                     <div class="pricing-price">
-                        <div class="pricing-amount">$0</div>
+                        <div class="pricing-amount">£0</div>
                         <div class="pricing-period">/month</div>
                     </div>
                     <ul class="pricing-features">
@@ -520,7 +520,7 @@
                     <div class="pricing-plan-name">Bronze</div>
                     <div class="pricing-plan-description">For developers getting started</div>
                     <div class="pricing-price">
-                        <div class="pricing-amount">$9</div>
+                        <div class="pricing-amount">£9</div>
                         <div class="pricing-period">/month</div>
                     </div>
                     <ul class="pricing-features">
@@ -539,7 +539,7 @@
                     <div class="pricing-plan-name">Silver</div>
                     <div class="pricing-plan-description">For individual developers and small projects</div>
                     <div class="pricing-price">
-                        <div class="pricing-amount">$29</div>
+                        <div class="pricing-amount">£29</div>
                         <div class="pricing-period">/month</div>
                     </div>
                     <ul class="pricing-features">
@@ -559,7 +559,7 @@
                     <div class="pricing-plan-name">Gold</div>
                     <div class="pricing-plan-description">For teams and production applications</div>
                     <div class="pricing-price">
-                        <div class="pricing-amount">$99</div>
+                        <div class="pricing-amount">£99</div>
                         <div class="pricing-period">/month</div>
                     </div>
                     <ul class="pricing-features">
@@ -847,7 +847,7 @@
 
                 const priceText = isEnterprise 
                     ? 'Contact us' 
-                    : `$${plan.priceMonthly.toFixed(2)}`;
+                    : new Intl.NumberFormat('en-GB', { style: 'currency', currency: plan.priceMonthly ? plan.currency : 'GBP' }).format(plan.priceMonthly);
                 
                 const periodText = isEnterprise 
                     ? '' 
@@ -896,6 +896,7 @@
                     id: 'bronze',
                     name: 'Bronze',
                     priceMonthly: 9.0,
+                    currency: 'GBP',
                     features: ['Starter API limits', 'Community support', 'Basic analytics'],
                     maxRequestsPerMonth: 10000,
                     maxStorageGB: 1,
@@ -905,6 +906,7 @@
                     id: 'silver',
                     name: 'Silver',
                     priceMonthly: 29.0,
+                    currency: 'GBP',
                     features: ['Higher API limits', 'Email support', 'Basic analytics', 'Priority processing'],
                     maxRequestsPerMonth: 100000,
                     maxStorageGB: 10,
@@ -914,6 +916,7 @@
                     id: 'gold',
                     name: 'Gold',
                     priceMonthly: 99.0,
+                    currency: 'GBP',
                     features: ['Premium API limits', 'Priority support', 'Advanced analytics', 'Custom integrations'],
                     maxRequestsPerMonth: 1000000,
                     maxStorageGB: 100,
@@ -923,6 +926,7 @@
                     id: 'enterprise',
                     name: 'Enterprise',
                     priceMonthly: 0,
+                    currency: 'GBP',
                     features: ['Custom limits', 'SLA & SSO', 'Dedicated support', 'On-premise deployment'],
                     maxRequestsPerMonth: -1,
                     maxStorageGB: -1,
