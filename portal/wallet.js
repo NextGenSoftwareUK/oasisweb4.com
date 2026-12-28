@@ -817,11 +817,10 @@ async function sendToken(walletId, providerType) {
     const memoText = prompt('Enter memo (optional):') || '';
 
     try {
-        // Map provider type string to ProviderType enum value
-        // The API should accept the provider type as a string or number
-        const providerTypeValue = providerType; // Send as-is, API should handle conversion
+        // The API reads each provider as an object holding the provider name.
+        const provider = { value: providerType };
 
-        const response = await fetch(`${walletState.baseUrl}/api/wallet/send_token`, {
+        const response = await fetch(`${walletState.baseUrl}/api/wallet/send-token`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -833,8 +832,8 @@ async function sendToken(walletId, providerType) {
                 toWalletAddress: toAddress,
                 amount: parseFloat(amount),
                 memoText: memoText,
-                fromProvider: providerTypeValue,
-                toProvider: providerTypeValue
+                fromProvider: provider,
+                toProvider: provider
             })
         });
 
