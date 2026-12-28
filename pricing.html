@@ -713,6 +713,7 @@
         </div>
     </div>
 
+    <script src="/web4-address.js"></script>
     <script src="script.js"></script>
     <script>
         // Subscription API Configuration
@@ -725,7 +726,7 @@
                 return storedUrl;
             }
             
-            return 'https://api.web4.oasisomniverse.one/api';
+            return window.oasisWeb4('https://api.web4.oasisomniverse.one') + '/api';
         }
         
         const API_BASE_URL = getApiBaseUrl();

@@ -515,7 +515,7 @@
 
 const client = new OASISClient({
   apiKey: 'your-api-key',
-  endpoint: 'https://api.web4.oasisomniverse.one'
+  endpoint: window.oasisWeb4('https://api.web4.oasisomniverse.one')
 });
 
 // Create Avatar
@@ -757,6 +757,7 @@ console.log(status.status);</code></pre>
         </div>
     </div>
 
+    <script src="/web4-address.js"></script>
     <script src="script.js"></script>
     <script>
         // Fallback: Ensure login functions are available even if script.js fails to load

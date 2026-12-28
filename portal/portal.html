@@ -7600,6 +7600,7 @@
     </div>
 
     <!-- Removed missing file: api/auth.js -->
+    <script src="/web4-address.js"></script>
     <script>
         // Determine API base URL
         const getAPIBaseURL = () => {
@@ -7613,9 +7614,9 @@
             // Use HTTPS if the page is served over HTTPS, otherwise HTTP
             // This prevents mixed content errors
             if (protocol === 'https:') {
-                return 'https://api.web4.oasisomniverse.one';
+                return window.oasisWeb4('https://api.web4.oasisomniverse.one');
             }
-            return 'https://api.web4.oasisomniverse.one';
+            return window.oasisWeb4('https://api.web4.oasisomniverse.one');
         };
         
         // Create fallback authAPI - always create it first, then replace if oasisAPI loads
@@ -7634,8 +7635,8 @@
                         
                         // ALWAYS use HTTPS if page is HTTPS - no exceptions
                         const apiBaseURL = isHTTPS 
-                            ? 'https://api.web4.oasisomniverse.one'
-                            : 'https://api.web4.oasisomniverse.one';
+                            ? window.oasisWeb4('https://api.web4.oasisomniverse.one')
+                            : window.oasisWeb4('https://api.web4.oasisomniverse.one');
                         
                         console.log('🔐 Login attempt:', {
                             apiBaseURL: apiBaseURL,
@@ -7751,8 +7752,8 @@
                         
                         // ALWAYS use HTTPS if page is HTTPS - no exceptions
                         const apiBaseURL = isHTTPS 
-                            ? 'https://api.web4.oasisomniverse.one'
-                            : 'https://api.web4.oasisomniverse.one';
+                            ? window.oasisWeb4('https://api.web4.oasisomniverse.one')
+                            : window.oasisWeb4('https://api.web4.oasisomniverse.one');
                         
                         console.log('🔐 Register attempt:', {
                             apiBaseURL: apiBaseURL,
