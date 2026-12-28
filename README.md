@@ -62,9 +62,6 @@ vercel --prod
 - **API Docs**: http://api.oasisweb4.com/swagger/index.html
 - **GitHub**: https://github.com/NextGenSoftwareUK/OASIS
 
+## Which WEB4 server the site signs in to
 
-
-
-
-
-
+`oasisweb4.com` and `oasisweb4.one` use live, `dev.*` hosts use dev. Every other copy (previews, staging, self-hosted) calls its own address, and localhost uses its local node. To point a copy somewhere else, set `OASIS_WEB4_SETTING` at the top of `web4-address.js`. Nothing falls back to live.

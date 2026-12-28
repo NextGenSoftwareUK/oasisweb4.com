@@ -198,7 +198,7 @@ if (carouselElement) {
 // Login Modal Functions
 // Using OASIS API: https://api.web4.oasisomniverse.one
 // Swagger documentation: https://api.web4.oasisomniverse.one/swagger/index.html
-const OASIS_API_URL = 'https://api.web4.oasisomniverse.one';
+const OASIS_API_URL = window.oasisWeb4('https://api.web4.oasisomniverse.one');
 
 let currentAuthMode = 'login';
 

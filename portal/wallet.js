@@ -26,9 +26,9 @@ function getWalletAPIBaseURL() {
     }
     
     if (protocol === 'https:') {
-        return 'https://api.oasisplatform.world';
+        return window.oasisWeb4('https://api.oasisplatform.world');
     }
-    return 'http://api.oasisplatform.world';
+    return window.oasisWeb4('http://api.oasisplatform.world');
 }
 
 /**

@@ -30,9 +30,9 @@ function getAvatarDashboardAPIBaseURL() {
     }
     
     if (protocol === 'https:') {
-        return 'https://api.oasisplatform.world';
+        return window.oasisWeb4('https://api.oasisplatform.world');
     }
-    return 'http://api.oasisplatform.world';
+    return window.oasisWeb4('http://api.oasisplatform.world');
 }
 
 // Get authentication token (use centralized function if available, otherwise local)
