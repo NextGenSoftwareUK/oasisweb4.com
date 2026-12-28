@@ -3,7 +3,7 @@
 ## Prerequisites
 - STAR API running on `http://localhost:50564`
 - OASIS API accessible at `http://api.oasisweb4.com`
-- Valid credentials: `OASIS_ADMIN` / `Uppermall1!`
+- Valid credentials: `OASIS_ADMIN` / `<SITE_AVATAR_PASSWORD>`
 
 ## Step 1: Authenticate and Get JWT Token
 
