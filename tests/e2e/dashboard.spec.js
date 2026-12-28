@@ -167,3 +167,25 @@ test('password and email cannot be changed in one save', async ({ page }) => {
     await expect(page.locator('#avatar-edit-error')).toContainText('one at a time');
     expect(sent).toHaveLength(0);
 });
+
+test('an account with two-step sign-in is asked for its code before the save is accepted', async ({ page }) => {
+    await open(page, 'new');
+    const calls = [];
+    await page.route('**/api/avatar/update-by-id/**', route => {
+        const body = route.request().postDataJSON();
+        calls.push(body);
+        return route.fulfill({ json: body.mfaCode
+            ? { result: { result: { ...avatar, email: avatar.email } } }
+            : { result: { isError: true, errorCode: 'MFA_CODE_REQUIRED', message: 'Enter your code.' } } });
+    });
+    await page.locator('input[name="email"]').fill('new@example.com');
+    await current(page).fill('right-one');
+    await page.locator('#avatar-save-btn').click();
+    const box = page.locator('[data-mfa]');
+    await expect(box.getByRole('status')).toContainText('Enter your code');
+    await box.locator('[data-mfa-code]').fill('654321');
+    await box.getByRole('button', { name: 'Continue' }).click();
+    await expect(box).toHaveCount(0);
+    expect(calls.at(-1)).toMatchObject({ email: 'new@example.com', currentPassword: 'right-one', mfaCode: '654321' });
+    await expect(page.locator('[data-email-code]')).toContainText('new@example.com');
+});
