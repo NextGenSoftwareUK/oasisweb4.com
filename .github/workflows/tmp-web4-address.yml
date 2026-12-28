@@ -1,0 +1,26 @@
+name: tmp web4 address
+on:
+  push:
+    branches: [tmp/web4-address]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Host rules
+        run: |
+          cat > rules.js <<'JS'
+          const vm = require('vm'), fs = require('fs'), assert = require('assert');
+          const load = (hostname) => { const window = { location: { hostname, origin: 'https://' + hostname } };
+            vm.runInNewContext(fs.readFileSync('web4-address.js', 'utf8'), { window }); return window.oasisWeb4('LIVE'); };
+          for (const h of ['oasisweb4.com', 'www.oasisweb4.com', 'oasisweb4.one', 'oasisweb4com.vercel.app']) assert.strictEqual(load(h), 'LIVE', h);
+          assert.strictEqual(load('dev.oasisweb4.com'), 'https://dev.api.web4.oasisomniverse.one');
+          for (const h of ['preview.vercel.app', 'staging.example.org']) assert.strictEqual(load(h), 'https://' + h, h);
+          console.log('PASS');
+          JS
+          node rules.js
